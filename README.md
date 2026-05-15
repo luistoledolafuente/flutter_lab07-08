@@ -1,16 +1,68 @@
-# lab07_08
+# Sistema de Gestión de Alumnos
 
-A new Flutter project.
+Aplicación móvil Flutter para la gestión de alumnos con autenticación básica y almacenamiento en memoria.
 
-## Getting Started
+## Flujo de Navegación
 
-This project is a starting point for a Flutter application.
+```
+Login → Menú Principal → Perfil
+                       → Registrar Alumno
+                       → Listar Alumnos
+                       → Preguntas Frecuentes
+                       → Cerrar Sesión (vuelve al Login)
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Estructura del Proyecto
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```
+lib/
+├── main.dart                 # Punto de entrada
+├── app.dart                  # Configuración de MaterialApp y tema
+├── models/
+│   ├── user.dart             # Modelo de usuario
+│   └── student.dart          # Modelo de alumno
+├── screens/
+│   ├── login_screen.dart     # Pantalla de inicio de sesión
+│   ├── home_screen.dart      # Menú principal con opciones
+│   ├── profile_screen.dart   # Perfil del usuario autenticado
+│   ├── register_student_screen.dart  # Formulario de registro
+│   ├── list_students_screen.dart     # Listado de alumnos
+│   └── faq_screen.dart       # Preguntas frecuentes
+├── services/
+│   ├── auth_service.dart     # Servicio de autenticación (ChangeNotifier)
+│   └── student_service.dart  # CRUD de alumnos (singleton en memoria)
+└── widgets/
+    └── menu_tile.dart        # Componente reutilizable del menú
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Funcionalidades
+
+- **Autenticación**: Login con validación básica (email y contraseña no vacíos).
+- **Menú principal**: Acceso rápido a todas las secciones mediante tarjetas interactivas.
+- **Perfil**: Visualización de los datos del usuario autenticado.
+- **Registro de alumnos**: Formulario con validación para añadir nuevos alumnos.
+- **Listado de alumnos**: Visualización y eliminación de alumnos registrados.
+- **Preguntas frecuentes**: Sección informativa con expansión de respuestas.
+- **Cierre de sesión**: Confirmación mediante diálogo antes de salir.
+
+## Diseño
+
+- Material 3 con `colorSchemeSeed`
+- Gradientes en encabezados y botones
+- Tarjetas con bordes redondeados (16px)
+- Paleta de colores: índigo (#3F51B5) como color principal
+- Tema claro con fondo #F5F5F5
+
+## Tecnologías
+
+- **Framework**: Flutter
+- **Lenguaje**: Dart
+- **Estado**: ChangeNotifier + ListenableBuilder
+- **Persistencia**: En memoria (datos volátiles)
+
+## Cómo ejecutar
+
+```sh
+flutter pub get
+flutter run
+```
